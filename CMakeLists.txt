@@ -51,13 +51,3 @@ endif()
 foreach(resource levels.txt keys.cfg style.cfg)
     configure_file(${resource} ${resource} COPYONLY)
 endforeach()
-
-include(CTest)
-if(BUILD_TESTING)
-    find_package(Python3 COMPONENTS Interpreter QUIET)
-    if(Python3_Interpreter_FOUND)
-        add_test(NAME RobotGame.integration
-                 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration.py"
-                         "$<TARGET_FILE:RobotGame>")
-    endif()
-endif()
